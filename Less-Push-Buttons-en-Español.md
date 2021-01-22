@@ -1,4 +1,4 @@
-# Objetivo Less Push Buttons
+# Objetivo
 
 Gestionar el encendido y apagado de las luces de una habitación de forma automática sin necesidad de utilizar pulsadores.
 

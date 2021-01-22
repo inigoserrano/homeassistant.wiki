@@ -1,1 +1,3 @@
-Welcome to the homeassistant wiki!
+# Less Push Buttons
+
+[In Spanish](Home_es.md) 

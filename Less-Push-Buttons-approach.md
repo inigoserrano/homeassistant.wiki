@@ -68,3 +68,50 @@ Once all the transitions between states have been defined, what is done in each 
                   origin_entity_id:! input "area_state"
                   origin_state: Checking entry
 ```
+
+# Communication between blueprints
+As has been specified, one of the requirements is that the different blueprints can complement each other to improve their precision. We have also set a requirement that the different blueprints be decoupled in such a way that adding a new functionality does not imply modifying the rest of the blueprints.
+
+To meet these requirements we rely on the use of events.
+
+This estructure is the next one:
+
+```yaml
+       - event: less_push_buttons
+         event_data:
+           occupied: false
+           target_entity_id:! input "area_state"
+           origin_entity_id:! input "area_state"
+           origin_state: Checking entry
+```
+## Less_push_buttons event
+As mentioned, the finite state machine works by states and events that occur and that cause the advance to another state. In this case that we have just seen, what we need is to generate the occupancy detection event or not. That is one of the reasons why we generate our own event.
+
+```yaml
+           occupied: false
+```
+
+We must also bear in mind that in an event-controlled solution we do not have any control over when an event is going to be generated, so we have to control the event from which state it occurs. If we did not do it, it could happen that from state A we will wait for the timeout of the motion sensor and some event occurs, for example in the door that would make the state machine advance to another state B and at that moment the timeout of state A is launched affecting state B. That is why it is controlled that the events are treated only if the origin is the same state in which the state machine is at that moment.
+ 
+```yaml
+             origin_state: Checking entry
+```
+
+To prevent a timeout event from affecting several state machines, it is indicated which is the source entity and the destination entity.
+
+```yaml
+           target_entity_id:! input "area_state"
+           origin_entity_id:! input "area_state"
+```
+
+In such a way that it can be filtered and in the triggers only listen to the events that are destined for our concrete instance.
+
+```yaml
+         trigger:
+         ...
+           - platform: event
+             event_type: less_push_buttons
+             event_data:
+               target_entity_id:! input "area_state"
+          ...
+```

@@ -1,6 +1,6 @@
 Las automatizaciones que conforman Less Push Buttons son las siguientes:
 * Estado de ocupación de una habitación:
-  * con una única entrada controlada por un sensor de puerta y un sensor de movimiento
+  * [con una única entrada controlada por un sensor de puerta y un sensor de ocupación](https://github.com/inigoserrano/homeassistant/wiki/Estado-de-habitación-con-única-entrada)
   * con múltiples entradas controlada por un sensor de puerta y un sensor de movimiento
 * Estado de ocupación de la casa:
   *  con una única entrada controlada por un sensor de puerta

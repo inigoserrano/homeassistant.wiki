@@ -84,3 +84,62 @@ The events that can occur in this state and the target state are the following:
 ### Actions
 
 You must wait during the timeout for the NO occupation detection event to occur and once it occurs, issue the corresponding less_push_buttons event. Since the door is open there is no possibility of controlling by means of the door sensor if someone has re-entered the room.
+
+## Checking entry status
+
+This state represents a possible entry from the state of closed door and empty room due to the opening of the door. This state serves to verify the entry with the motion sensor, since it could be that the door has only been opened without actually entering, which should turn off the light.
+
+### Events and transitions
+
+The events that can occur in this state and the target state are the following:
+
+* Event the door closes and the status "Not occupied and closed" is entered.
+* Event occupancy is detected and the status "Occupied and open" is passed
+* Event occupancy is not detected and the status "Not occupied and open" is entered.
+
+### Actions
+
+You must wait during the timeout for the occupancy detection event to occur and once it occurs, issue the corresponding less_push_buttons event.
+
+If occupancy detection does not occur, the less_push_buttons event should be raised.
+
+This state is for verification, so if the preset timeout has passed, the event must be launched so that the state of the room can be updated.
+
+## Status Checking occupancy by closure
+
+Any change in the state of the door sensor causes a room to be checked for occupancy. This state represents a possible exit from the door open and room occupied state due to the door closing.
+
+### Events and transitions
+
+The events that can occur in this state and the target state are the following:
+
+* Event occupancy is detected and the status "Occupied and closed" is passed
+* Event no occupancy is detected and the status "Not occupied and closed" is passed
+
+### Actions
+
+You must wait during the timeout time for the NO occupancy detection event to occur and once it occurs, issue the corresponding less_push_buttons event.
+
+If occupancy detection occurs, the less_push_buttons event should be raised.
+
+This state is for verification, so if the preset timeout has passed, the event must be launched so that the state of the room can be updated.
+
+## Status Checking occupancy by opening
+
+Any change in the state of the door sensor causes a room to be checked for occupancy. This state represents a possible exit from the door closed and room occupied state due to the opening of the door.
+
+### Events and transitions
+
+The events that can occur in this state and the target state are the following:
+
+* Event the door closes and the status "Not occupied and closed" is entered.
+* Event occupancy is detected and the status "Occupied and open" is passed
+* Event occupancy is not detected and the status "Not occupied and open" is entered.
+
+### Actions
+
+You must wait during the timeout for the occupancy detection event to occur and once it occurs, issue the corresponding less_push_buttons event.
+
+If the occupancy detection does not occur, the less_push_buttons event should be raised.
+
+This state is for verification, so if the preset timeout has passed, the event must be launched so that the state of the room can be updated.
